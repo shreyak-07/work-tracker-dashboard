@@ -1,58 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Work — 10 AM Triage</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+  <header class="topbar">
+    <div>
+      <h1>All Work</h1>
+      <p id="today-label" class="muted">Loading date...</p>
+    </div>
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Dataset state">
+        <button type="button" data-state="normal" class="active">Normal</button>
+        <button type="button" data-state="empty">Empty</button>
+        <button type="button" data-state="overload">5x Overload</button>
+      </div>
+      <button type="button" id="theme-toggle" class="btn">Dark mode</button>
+    </div>
+  </header>
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+  <main class="container">
+    <section id="kpi-strip" class="kpi-grid" aria-label="Summary filters"></section>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
-    </nav>
-  </aside>
+    <section class="filters">
+      <input id="search-input" type="search" placeholder="Search job or ID..." />
+      <select id="client-filter"><option value="">All clients</option></select>
+      <select id="brand-filter"><option value="">All brands</option></select>
+      <select id="owner-filter"><option value="">All owners</option></select>
+      <select id="status-filter">
+        <option value="">All statuses</option>
+        <option value="blocked">Blocked</option>
+        <option value="client_review">Client review</option>
+        <option value="in_progress">In progress</option>
+        <option value="todo">To do</option>
+        <option value="done">Done</option>
+      </select>
+      <button type="button" id="reset-filters" class="btn ghost">Reset</button>
+    </section>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
-    </header>
-
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <section id="board" class="board"></section>
   </main>
 
-  <script type="module" src="app.js"></script>
+  <aside id="drawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawer-close"></div>
+    <div class="drawer-panel" id="drawer-content"></div>
+  </aside>
+
+  <script src="app.js" type="module"></script>
 </body>
 </html>
