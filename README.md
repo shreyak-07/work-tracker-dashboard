@@ -56,3 +56,22 @@ You may add fields if your design needs them; say which and why.
 - **Built page quality:** the live link works on phone and laptop, with real data and both themes.
 - **States and real data:** empty and overloaded states handled well.
 - **Consistency:** the same spacing, type sizes and colours throughout.
+
+
+
+---
+
+## My Redesign Notes (Submission)
+
+### 3 Questions (10 AM Check)
+1. What is overdue or blocked right now?
+2. Is the work waiting on the client (`client_review`) or on us (`todo`, `in_progress`, `blocked`)?
+3. What is due today or next for each client, brand, and owner?
+
+### What Changed & Why
+- **Grouped:** Needs Attention (Overdue + Blocked) at top, Client Review next, Active/Upcoming below, Done collapsed.
+- **Moved / Hidden behind click:** Extra metadata (`type`, `brand`, full owner names, `id`) moved into a drawer/modal on click.
+- **Removed:** Equal-weight repetitive styling on all 50 rows so urgent items stand out immediately.
+
+### AI Tools Used
+- Used AI to structure the UX hierarchy, draft the layout, and review edge cases (empty & 5x overload states).
