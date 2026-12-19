@@ -75,3 +75,8 @@ You may add fields if your design needs them; say which and why.
 
 ### AI Tools Used
 - Used AI to structure the UX hierarchy, draft the layout, and review edge cases (empty & 5x overload states).
+
+## Submission Links
+- **Repository:** part-1-https://github.com/shreyak-07/work-tracker-dashboard
+- **Live Demo:** part-1-https://work-tracker-dashboard-chi.vercel.app/
+
